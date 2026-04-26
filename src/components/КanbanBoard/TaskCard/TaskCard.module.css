@@ -1,0 +1,12 @@
+.taskCard {
+  background-color: #ffffff;
+  border-radius: 5px;
+}
+
+.hidden {
+  display: none;
+}
+
+.taskTitle {
+  padding: 7px 8px 6px;
+}

@@ -1,0 +1,73 @@
+/* Layout для доски: колонки в одну строку, футер под ними */
+.kanbanBoard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 равные колонки */
+}
+
+.kanbanBoard,
+.columnsContainer {
+  height: 100%;
+}
+
+.columnsContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  /* Не переносим колонки на следующую строку; если не помещаются — появляется скролл */
+  flex-wrap: nowrap;
+  font-weight: 100;
+  /* Позволяем дочерним flex-элементам корректно сжиматься внутри контейнера */
+  min-height: 0;
+}
+
+/* У каждого Column можно ожидать фиксированную или минимальную ширину —
+	 если у компонента Column нет своих правил, можно задать здесь минимальную ширину */
+.columnsContainer > * {
+  min-width: 260px;
+  flex: 0 0 260px; /* фиксированная базовая ширина, не растягивается */
+}
+
+.footerContainer {
+  flex: 1;
+  width: 100%;
+}
+
+/* Футер должен занимать всю ширину доски, поэтому растягиваем его через grid */
+.footerContainer {
+  grid-column: 1 / -1; /* занимать все колонки сетки */
+  /* Растягиваем футер на всю ширину окна браузера и центрируем его относительно контейнера.
+     calc(50% - 50vw) эквивалентно (100% - 100vw) / 2 и корректирует отступ слева */
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+/*----------------------МЕДИАСТИЛИ-------------------------*/
+@media (max-width: 480px) {
+  .kanbanBoard {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .columnsContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .columnsContainer > * {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin-bottom: 12px;
+  }
+
+  .footerContainer {
+    flex: 0 0 auto;
+  }
+  .footer {
+    font-size: 10px;
+  }
+}

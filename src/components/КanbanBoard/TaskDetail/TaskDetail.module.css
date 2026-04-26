@@ -1,0 +1,44 @@
+.taskDetail {
+  background-color: #ffffff;
+  max-width: 1180px;
+  min-height: 450px;
+  margin: 26px;
+}
+
+.taskDetail,
+.taskChange {
+  position: relative;
+  padding-bottom: 37px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.buttonTaskDetail,
+.taskDetailChangeButton {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  cursor: pointer;
+}
+
+.taskDetailTitle {
+  padding-top: 22px;
+  padding-left: 28px;
+}
+
+.taskDetailChange {
+  max-width: 1180px;
+  margin: 0 auto;
+  color: #ffffff;
+  padding: 10px;
+}
+
+.taskDetailChangeButton {
+  padding-right: 26px;
+  padding-bottom: 6px;
+}

@@ -1,0 +1,63 @@
+.footer {
+  grid-column: 1 / -1; /* Занимает все колонки */
+  grid-row: 3; /* Третья строка — футер */
+  display: flex;
+  justify-content: space-between; /* Распределяет блоки по краям */
+  align-items: center; /* Выравнивает элементы по вертикали */
+  padding: 17px 21px;
+  background-color: #0067a3;
+  color: #ffffff;
+  gap: 20px; /* Отступ между блоками */
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+.footerStats {
+  flex: 2; /* Занимает доступное пространство */
+  display: flex;
+  justify-content: flex-start; /* Прижимает статистику к левому краю */
+  align-items: center; /* Выравниваем по центру по вертикали */
+  flex-wrap: nowrap; /* Запрещаем перенос статистики на новую строку */
+  gap: 36px;
+}
+
+.statLabel {
+  font-weight: 400;
+  color: #6c757d;
+  margin-right: 8px;
+  flex-wrap: nowrap;
+}
+
+.footerData {
+  flex: 1; /* Занимает больше пространства */
+  display: flex;
+  gap: 4px; /* Отступы между данными */
+  justify-content: flex-end; /* Прижимает данные к правому краю */
+  text-align: right;
+}
+
+.dataItem {
+  white-space: nowrap; /* Предотвращает перенос текста */
+  display: flex; /* Держим метку и число вместе */
+  align-items: center;
+  gap: 8px;
+}
+
+/* Адаптивность: на узких экранах переходим к вертикальному расположению */
+@media (max-width: 480px) {
+  .footer {
+    font-size: 12px;
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .footerStats {
+    flex: 1; /* Занимает доступное пространство */
+    display: flex;
+    justify-content: flex-start; /* Прижимает статистику к левому краю */
+    align-items: center; /* Выравниваем по центру по вертикали */
+    flex-wrap: wrap; /* Запрещаем перенос статистики на новую строку */
+    gap: 5px;
+  }
+}

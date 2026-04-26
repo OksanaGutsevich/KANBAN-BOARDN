@@ -1,0 +1,19 @@
+.arrow {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #fff; /* white for contrast on blue header */
+  border-bottom: 2px solid #fff;
+  transition: transform 0.6s ease;
+  display: inline-block;
+  margin-left: 6px;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.arrowUp {
+  transform: rotate(-135deg);
+}
+
+.arrowDown {
+  transform: rotate(45deg);
+}

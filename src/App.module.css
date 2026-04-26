@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Caveat:wght@400..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ruslan+Display&display=swap");
+
+:global {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", sans-serif; /* Основной шрифт */
+}
+
+/* Применяем единый вес шрифта для всего текста и сбрасываем отступы у заголовков при необходимости */
+:global html,
+:global body,
+:global p,
+:global span,
+:global strong,
+:global a,
+:global li,
+:global input,
+:global textarea {
+  font-weight: 400;
+}
+
+:global h1,
+:global h2,
+:global h3,
+:global h4,
+:global h5,
+:global h6 {
+  font-weight: 400;
+}
+
+:global h4 {
+  margin: 0;
+}
+
+:global body {
+  font-family: "Roboto", sans-serif; /* Основной шрифт */
+  font-size: 18px;
+}
+
+.appContainer {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background-color: #0079bf;
+  /* Ограничиваем общую область приложения и центрируем её */
+  max-width: 1235px;
+  max-height: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.headerWrapper {
+  /* Внешний контейнер хедера — растягивает содержимое и служит фоном/контейнером */
+  box-sizing: border-box;
+}
+
+.header {
+  background-color: #0067a3;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* фиксированный размер содержимого header */
+  width: 1235px;
+  height: 55px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.boardTitle {
+  color: #ffffff;
+}
+
+/* Контейнер для основной доски: ограничиваем максимальные размеры и центрируем */
+.boardMain {
+  width: 100%;
+  max-width: 1235px; /* корректный синтаксис — без пробела перед px */
+  /* Фиксированная высота доски — важно, чтобы внутренние колонки могли рассчитывать 100% */
+  height: 590px;
+  box-sizing: border-box;
+  align-self: flex-start;
+}
+
+.avatarButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  border-radius: 9999px;
+  cursor: pointer;
+  /* Убираем фиксированные размеры: кнопка подстраивается под содержимое (аватар + стрелка) */
+  width: auto;
+  height: auto;
+}
+
+.userProfile {
+  position: relative; /* чтобы .profileMenu позиционировалось относительно данного контейнера */
+}
+
+.profileMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  min-width: 200px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.menuHeader {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userName {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.menuItem {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  border-top: 1px solid #f1f1f1;
+}
+
+.menuItem:last-child {
+  border-bottom: none;
+}
+
+.menuItem:hover {
+  background-color: #f5f5f5;
+}
+
+.avatarContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* отступ между аватаром и стрелкой */
+}
+
+.arrowButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*----------------МЕДИА----------------*/
+@media (max-width: 480px) {
+  /* Make app fill viewport so board can use remaining space */
+  .appContainer {
+    max-height: 100%;
+    max-width: 338px;
+  }
+
+  /* Header stays fixed height; boardMain fills remaining height */
+  .header {
+    width: 100%;
+    padding: 0 12px;
+    justify-content: space-between;
+  }
+
+  .boardTitle {
+    font-size: 16px;
+  }
+
+  .boardMain {
+    /* take full viewport height minus header */
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Avatar/button tweaks for small screens */
+  .avatarButton {
+    padding: 2px;
+  }
+
+  /* Ensure footer and board area layout is predictable */
+  .footerContainer {
+    box-sizing: border-box;
+  }
+}

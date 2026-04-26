@@ -18,9 +18,12 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "rootDir": "src", //указывает базовую папку для структуры исходных файлов
+    "outDir": "build"
   },
   "include": [
-    "src"
+    "src/**/*",
+    "types/**/*"
   ]
 }

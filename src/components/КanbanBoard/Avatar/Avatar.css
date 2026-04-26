@@ -1,0 +1,23 @@
+.avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e0e0e0; /* фоновый цвет на случай отсутствия картинки и инициалов */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Сброс и стиль для кнопки-обёртки аватара */
+/* Убрали глобальные правила .avatar-button — используйте .avatarButton в App.module.css */
